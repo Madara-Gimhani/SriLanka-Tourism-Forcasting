@@ -86,23 +86,14 @@ monthly_columns = [
     "Jan", "Feb", "Mar", "Apr", "May", "Jun",
     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
 ]
-
+# Check for missing values after numeric conversion
 missing_month_rows = df[df[monthly_columns].isna().any(axis=1)]
-print("Number of rows with missing monthly values:", len(missing_month_rows))
 
-if not missing_month_rows.empty:
-    print("Warning: Missing monthly values found")
-    print(missing_month_rows)
-else:
-    print("No missing monthly values found")
-
-df[numeric_columns] = df[numeric_columns].apply(
-    pd.to_numeric, errors="coerce"
-)
 
 print(df.dtypes)
 print(df.isnull().sum())
-# removed temporary column that check tatal is correct(calculated total)
+
+# removed temporary column that check total is correct(calculated total)
 df = df.drop(columns=["Calculated_Total"])
 
 print(df.shape)
@@ -132,10 +123,10 @@ def clean_tourism_data(file_path):
 
     # Remove unnecessary blank column
     blank_columns = df.columns[df.isna().all()]
-    df = df.drop(columns=blank_columns)
+    df= df.drop(columns=blank_columns)
     #missing_month_rows = df[df[monthly_columns].isna().any(axis=1)]
-    #print("Rows with missing monthly values:")
-    #print(missing_month_rows)
+    print("Rows with missing monthly values:")
+    print(missing_month_rows)
 
     # Set meaningful column names
     df.columns = [
@@ -166,7 +157,7 @@ def clean_tourism_data(file_path):
         errors="coerce"
     )
     # Check for missing values after numeric conversion
-    missing_month_rows = df[df[monthly_columns].isna().any(axis=1)]
+   # missing_month_rows = df[df[monthly_columns].isna().any(axis=1)]
 
     if not missing_month_rows.empty:
         print("Warning: Missing monthly values found")
@@ -174,7 +165,7 @@ def clean_tourism_data(file_path):
     else:
         print("No missing monthly values found")
     # Validate Total against monthly values
-    #calculated_total = df[monthly_columns].sum(axis=1)
+    calculated_total = df[monthly_columns].sum(axis=1)
     complete_rows = df[monthly_columns].notna().all(axis=1)
 
     calculated_total = df.loc[complete_rows, monthly_columns].sum(axis=1)
@@ -195,7 +186,7 @@ def clean_tourism_data(file_path):
 #print(test_df.head())
 #print(test_df.columns)
 
-# 2024 raw file inspection
+# 2024 raw file
 file_path_2024 = r"D:\pycharm files\SriLanka-Tourism-Forcasting\data\Raw\All-Countries-(Jan-Dec)2024.xlsx"
 df_2024 = pd.read_excel(file_path_2024, header=None)
 
@@ -218,6 +209,8 @@ mismatch = test_2024[test_2024["Total"] != calculated_total]
 print("Number of mismatches:", len(mismatch))
 print(mismatch[["Country", "Total"]].head())
 
+#2023 data set
+
 file_path_2023 = r"D:\pycharm files\SriLanka-Tourism-Forcasting\data\Raw\All Countries( Jan _ Dec)2023.xlsx"
 #test_2023 = clean_tourism_data(file_path_2023) # call the function
 
@@ -231,7 +224,16 @@ df_2023 = pd.read_excel(file_path_2023, header=None)
 #df_2023_test = df_2023_test.drop(columns=[0])
 
 #print("2023 after:", df_2023_test.shape)
-test_2023 = clean_tourism_data(file_path_2023)
+#test_2023 = clean_tourism_data(file_path_2023)
 
-print("Cleaned 2023 shape:", test_2023.shape)
-print(test_2023.head())
+#print("Cleaned 2023 shape:", test_2023.shape)
+#print(test_2023.head())
+
+# 2022 data set
+file_path_2022 = r"D:\pycharm files\SriLanka-Tourism-Forcasting\data\Raw\All Countries (Jan - Dec)2022.xlsx"
+
+df_2022 = clean_tourism_data(file_path_2022)
+
+print("Cleaned 2022 shape:", df_2022.shape)
+print(df_2022.head())
+print(df_2022.columns)
