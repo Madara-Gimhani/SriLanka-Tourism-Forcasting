@@ -853,3 +853,21 @@ print(updated_records.to_string(index=False))
 #find any missing value in the whole data set
 print("\nMissing values in each column:")
 print(df_2020.isnull().sum())
+months = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+]
+
+df_2020["Calculated_Total"] = df_2020[months].sum(axis=1)
+
+print(df_2020[["Country", "Calculated_Total", "Total"]].head(10))
+df_2020["Match"] = df_2020["Calculated_Total"] == df_2020["Total"]
+
+print("Total mismatches:", (~df_2020["Match"]).sum())
+
+print(df_2020.loc[
+    df_2020["Match"] == False,
+    ["Country", "Calculated_Total", "Total"]
+])
+print("Total Tourist Arrivals in 2020:",
+      df_2020["Calculated_Total"].sum())
