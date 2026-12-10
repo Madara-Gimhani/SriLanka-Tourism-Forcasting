@@ -187,6 +187,11 @@ def clean_tourism_data(file_path):
 #print(test_df.shape)
 #print(test_df.head())
 #print(test_df.columns)
+df_2025 = df.copy()
+df_2025.to_csv(
+    "../data/Processed/tourism_2025_cleaned.csv",
+    index=False
+)
 
 # 2024 raw file
 file_path_2024 = r"D:\pycharm files\SriLanka-Tourism-Forcasting\data\Raw\All-Countries-(Jan-Dec)2024.xlsx"
@@ -542,7 +547,7 @@ df_2021[monthly_columns] = df_2021[monthly_columns].astype(int)
 
 # Display the final data types after conversion.
 print(df_2021.dtypes)
-'''
+
 
 #2020 data set
 #####################]
@@ -871,3 +876,166 @@ print(df_2020.loc[
 ])
 print("Total Tourist Arrivals in 2020:",
       df_2020["Calculated_Total"].sum())
+'''
+
+
+#2026 data set jan- sep
+# Load 2026 raw tourism data
+
+file_path_2026 = r"D:\pycharm files\SriLanka-Tourism-Forcasting\data\Raw\All_Countries_Jan-Sep _2026.xlsx"
+df_2026 = pd.read_excel(file_path_2026, header=None)
+
+print("2026 Raw Dataset")
+print(df_2026.head(15))
+
+print("\nDataset Shape:")
+print(df_2026.shape)
+
+print("\nDataset Information:")
+df_2026.info()
+
+# Set column headers using row index 2
+
+df_2026.columns = df_2026.iloc[2]
+
+# Remove rows above the actual data
+df_2026 = df_2026.iloc[3:].reset_index(drop=True)
+
+# Remove completely empty columns
+df_2026 = df_2026.dropna(axis=1, how="all")
+
+print("Shape after setting headers:")
+print(df_2026.shape)
+
+print("\nColumn names:")
+print(df_2026.columns.tolist())
+
+print("\nFirst 10 records:")
+print(df_2026.head(10))
+# Check completely empty rows
+
+print("Completely empty rows:")
+print(df_2026.isnull().all(axis=1).sum())
+
+# Check repeated header rows
+
+print("\nRepeated header rows:")
+print(df_2026[df_2026["Rank"] == "Rank"])
+
+# Check rows with missing Country names
+
+print("\nRows with missing Country:")
+print(df_2026[df_2026["Country"].isnull()])
+
+# Remove repeated header rows
+df_2026 = df_2026[df_2026["Rank"] != "Rank"]
+
+# Remove the final Total row
+df_2026 = df_2026[df_2026["Country"].notna()]
+
+# Reset index
+df_2026 = df_2026.reset_index(drop=True)
+
+print("Shape after removing unnecessary rows:")
+print(df_2026.shape)
+
+print("\nLast 5 records:")
+print(df_2026.tail())
+
+print("\nDataset information:")
+df_2026.info()
+
+# Define numeric columns
+numeric_columns = [
+    "Rank", "Jan", "Feb", "March", "April",
+    "May", "June", "July", "Aug", "Sep", "Total"
+]
+
+# Convert columns to numeric
+for col in numeric_columns:
+    df_2026[col] = pd.to_numeric(df_2026[col], errors="coerce") #if there is available that can not be converted to numeric, it gives nan
+
+print("Data types after conversion:")
+print(df_2026.dtypes)
+
+print("\nDataset information:")
+df_2026.info()
+
+# Check missing values in each column
+
+print("Missing values in each column:")
+print(df_2026.isnull().sum())
+
+print("\nTotal missing values:")
+print(df_2026.isnull().sum().sum())
+
+# Define monthly columns
+monthly_columns = [
+    "Jan", "Feb", "March", "April", "May",
+    "June", "July", "Aug", "Sep"
+]
+
+# Calculate total arrivals for each country
+calculated_total = df_2026[monthly_columns].sum(axis=1)
+
+# Compare calculated totals with reported totals
+matches = calculated_total == df_2026["Total"]
+
+print("Total mismatches:", (~matches).sum())
+
+print("\nRows where totals do not match:")
+print(df_2026.loc[~matches, ["Country", "Total"]].assign(
+    Calculated_Total=calculated_total[~matches]
+))
+# Calculate overall monthly arrivals
+
+monthly_totals_2026 = df_2026[monthly_columns].sum()
+
+print("Overall Monthly Tourist Arrivals - 2026")
+print(monthly_totals_2026)
+
+print("\nTotal Tourist Arrivals (January - September):")
+print(monthly_totals_2026.sum())
+
+print("\nReported Total from Excel:")
+print(df_2026["Total"].sum())
+
+# Save cleaned 2026 dataset
+
+df_2026.to_csv(
+    "../data/Processed/tourism_2026_cleaned.csv",
+    index=False
+)
+
+print("2026 cleaned dataset saved successfully!")
+
+
+'''
+df_2021.to_csv(
+    "../data/Processed/tourism_2021_cleaned.csv",
+    index=False
+)
+df_2022.to_csv(
+    "../data/Processed/tourism_2022_cleaned.csv",
+    index=False
+)
+df_2023.to_csv(
+    "../data/Processed/tourism_2023_cleaned.csv",
+    index=False
+)
+df_2024.to_csv(
+    "../data/Processed/tourism_2024_cleaned.csv",
+    index=False
+)
+df_2025.to_csv(
+    "../data/Processed/tourism_2025_cleaned.csv",
+    index=False
+    
+'''
+
+
+
+
+
+
+
