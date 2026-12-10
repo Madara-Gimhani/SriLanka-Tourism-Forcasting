@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 
-
+'''
 # Load the Excel file
 file_path =r"D:\pycharm files\SriLanka-Tourism-Forcasting\data\Raw\All_Countries(Jan_ Dec) 2025.xlsx"
 df = pd.read_excel(file_path,header=None)
@@ -242,9 +242,9 @@ print(df_2022.columns)
 
 
 
-# ============================================================
+
 # 2021 DATASET - DATA UNDERSTANDING AND PREPROCESSING
-# ============================================================
+
 
 # Define the file path of the original 2021 Excel dataset.
 # The 'r' prefix treats backslashes as literal characters
@@ -267,7 +267,7 @@ print(df_2021.iloc[:, 2].dropna().unique()[:30])
 
 
 #2021 data set
-################################################################33
+
 # 1. REMOVE ALPHABETICAL SEPARATOR ROWS
 
 
@@ -293,7 +293,7 @@ print(df_2021.iloc[2:10].to_string())
 
 
 # 2. SET THE CORRECT HEADER ROW
-# ============================================================
+
 
 # The actual column headers are located at row index 2.
 # Assign that row as the column names of the DataFrame.
@@ -311,7 +311,7 @@ print(df_2021.columns)
 
 
 # 3. IDENTIFY AND REMOVE THE UNNECESSARY BLANK COLUMN
-# ============================================================
+
 
 # Check whether the first and second columns contain any values.
 # This helps identify the unnecessary blank column.
@@ -349,7 +349,7 @@ print(df_2021.head())
 
 
 # 5. INSPECT AND REMOVE UNNECESSARY ROWS
-# ============================================================
+
 
 # Display the last 15 rows to identify blank rows
 # and the summary row at the bottom of the dataset.
@@ -375,7 +375,7 @@ print(df_2021.iloc[-1].isna())
 
 
 # 6. HANDLE WHITESPACE AND REMOVE REMAINING BLANK ROWS
-# ============================================================
+
 
 # Replace cells containing only whitespace characters with NaN.
 # This is necessary because spaces are not automatically treated
@@ -391,7 +391,7 @@ print(df_2021.tail())
 
 
 # 7. REMOVE THE OVERALL TOTAL SUMMARY ROW
-# ============================================================
+
 
 # Remove the overall TOTAL row because it represents the combined
 # arrivals of all countries, not an individual country.
@@ -486,9 +486,9 @@ check_totals = pd.DataFrame({
 print(check_totals)
 
 
-# ============================================================
+
 # 12. HANDLE THE IDENTIFIED MISSING MONTHLY VALUES
-# ============================================================
+
 
 # Replace the identified missing monthly values with zero.
 # This decision is based on the inspection of the original records
@@ -500,9 +500,9 @@ df_2021[monthly_columns] = df_2021[monthly_columns].fillna(0)
 print(df_2021[monthly_columns].isna().sum())
 
 
-# ============================================================
+
 # 13. VALIDATE ANNUAL TOTALS
-# ============================================================
+
 
 # Calculate the annual total for each country by adding
 # its monthly tourist arrivals from January to December.
@@ -531,9 +531,9 @@ print("Number of total mismatches:", len(total_mismatches))
 print(total_mismatches[["Country", "Total"]])
 
 
-# ============================================================
+
 # 14. CONVERT MONTHLY ARRIVAL COLUMNS TO INTEGER
-# ============================================================
+
 
 # Convert all monthly arrival columns to integer data types.
 # Tourist arrival counts are whole numbers, so integer types
@@ -542,3 +542,314 @@ df_2021[monthly_columns] = df_2021[monthly_columns].astype(int)
 
 # Display the final data types after conversion.
 print(df_2021.dtypes)
+'''
+
+#2020 data set
+#####################]
+
+file_path_2020 = r"D:\pycharm files\SriLanka-Tourism-Forcasting\data\Raw\Tourist Arrivals(Jan-Dec)2020.xlsx"
+df_2020 = pd.read_excel(file_path_2020, header=None)
+print("2020 Raw Data Shape:", df_2020.shape)
+print(df_2020.head(10).to_string())
+
+# Assign the actual header row as the DataFrame column names
+df_2020.columns = df_2020.iloc[3]
+
+# Remove the title rows, blank rows, and the header row
+df_2020 = df_2020.iloc[4:].copy() #4 th row to end -.copy() create separate data frame
+
+# Display the updated dataset structure
+print("Shape after setting headers:", df_2020.shape)
+
+
+# Remove the first column because it contains no useful data
+df_2020 = df_2020.iloc[:, 1:].copy()  # : -all rows,   1:  - all rows except first row
+
+print("Shape after removing empty column:", df_2020.shape)
+print("\nFirst 5 records:")
+print(df_2020.head().to_string())
+
+print("\nColumn names:")
+print(df_2020.columns.tolist())
+
+print("\nFirst 10 records:")
+print(df_2020.head(10).to_string())
+
+# Reload the original 2020 Excel dataset
+df_2020 = pd.read_excel(file_path_2020, header=None)
+
+print("Original shape:", df_2020.shape)
+print("\nOriginal index:")
+print(df_2020.index[:6].tolist())
+
+# Assign the actual header row as column names
+df_2020.columns = df_2020.iloc[3]
+
+# Keep only the records starting from index 4
+df_2020 = df_2020.iloc[4:].copy()
+
+print("Shape after setting headers:", df_2020.shape)
+print("\nFirst 5 records:")
+print(df_2020.head().to_string())
+
+# Remove the first completely empty column (first column)
+
+df_2020 = df_2020.iloc[:, 1:].copy()
+
+print("Shape after removing empty column:", df_2020.shape)
+print("\nFirst 5 records:")
+print(df_2020.head().to_string())
+
+# Assign standard column names to the dataset
+df_2020.columns = [
+    "Rank", "Country",
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    "Total"
+]
+
+print("Column names:")
+print(df_2020.columns.tolist())
+
+print("\nFirst 5 records:")
+print(df_2020.head().to_string())
+
+# Display the last 15 rows of the dataset
+print("Last 15 records:")
+print(df_2020.tail(15).to_string())
+
+# Display the current dataset shape
+print("\nCurrent shape:", df_2020.shape)
+
+# Remove the summary row where Country is 'Total'
+df_2020 = df_2020[df_2020["Country"] != "Total"].copy()
+
+print("Shape after removing TOTAL row:", df_2020.shape)
+print("\nLast 5 records:")
+print(df_2020.tail().to_string())
+
+# Check the data types of all columns
+print("Data types:")
+print(df_2020.dtypes)
+
+# Check the current shape
+print("\nDataset shape:", df_2020.shape)
+
+# Define columns that should contain numeric values
+
+# i do separate  2 for easy cleaning and validation - numeric_columns –  for conversion : Rank, monthly values and Total convert
+# - monthly_columns – later, for checking  missing values and  monthly calculations
+numeric_columns = [
+    "Rank", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Total"
+]
+
+# Define monthly columns separately
+monthly_columns = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+]
+# Convert numeric columns to numeric data types
+df_2020[numeric_columns] = df_2020[numeric_columns].apply(
+    pd.to_numeric, errors="coerce"
+)
+
+print("Data types after conversion:")
+print(df_2020.dtypes)
+# Check missing values in each column
+print("Missing values per column:")
+print(df_2020.isnull().sum())
+
+# Display rows containing at least one missing value
+missing_rows = df_2020[df_2020.isnull().any(axis=1)]
+
+print("Rows containing missing values:")
+print(missing_rows.to_string(index=False))
+
+print("\nNumber of affected rows:", len(missing_rows))
+
+
+#to know  how country names  and monthly values in the Original Excel file
+ #rows divided in to 2 parts
+ # to identify problem in the source file or occur durring the cleaning process
+
+# Reload the original 2020 Excel file
+raw_2020 = pd.read_excel(file_path_2020, header=None)
+
+# Inspect the original rows around the affected countries
+print(raw_2020.iloc[33:39].to_string(index=False))
+print("\n------------------------------------\n")
+print(raw_2020.iloc[51:61].to_string(index=False))
+
+# Inspect the remaining affected countries in the original Excel file
+print(raw_2020.iloc[60:67].to_string(index=False))
+
+print("\n------------------------------------\n")
+
+print(raw_2020.iloc[130:134].to_string(index=False))
+
+print("\n------------------------------------\n")
+
+print(raw_2020.iloc[151:155].to_string(index=False))
+
+# Inspect specific countries using their original rank values
+target_ranks = [64, 132, 153]
+
+print(
+    raw_2020[raw_2020[1].isin(target_ranks)].to_string(index=False)
+)
+#find the split rows recorded countries
+
+split_ranks = [32, 33, 50, 51, 55, 56]
+
+print(
+    df_2020[df_2020["Rank"].isin(split_ranks)].to_string(index=False)
+)
+#one country data in 2 rows, so have to add them to one row
+# Find the row indexes using Rank
+first_idx = df_2020.index[df_2020["Rank"] == 32][0]
+second_idx = df_2020.index[df_2020["Rank"] == 33][0]
+
+# Get the two rows
+row1 = df_2020.loc[first_idx].copy()
+row2 = df_2020.loc[second_idx].copy()
+
+# Combine the two rows
+combined_row = row1.combine_first(row2)
+
+# Update country name and rank
+combined_row["Country"] = "CENTRAL AFRICAN REPUBLIC"
+combined_row["Rank"] = 32
+
+# Update the first row and remove the second row
+df_2020.loc[first_idx] = combined_row
+df_2020 = df_2020.drop(index=second_idx)
+
+# Display the combined record
+print(df_2020[df_2020["Rank"] == 32].to_string(index=False))
+
+# Find the two rows using Rank
+first_idx = df_2020.index[df_2020["Rank"] == 50][0]
+second_idx = df_2020.index[df_2020["Rank"] == 51][0]
+
+# Get the two rows
+row1 = df_2020.loc[first_idx].copy()
+row2 = df_2020.loc[second_idx].copy()
+
+# Combine the rows
+combined_row = row1.combine_first(row2)
+
+# Update country name and rank
+combined_row["Country"] = "DOMINICAN REPUBLIC"
+combined_row["Rank"] = 50
+
+# Update the first row and remove the second row
+df_2020.loc[first_idx] = combined_row
+df_2020 = df_2020.drop(index=second_idx)
+
+# Display the combined record
+print(df_2020[df_2020["Rank"] == 50].to_string(index=False))
+
+# Find the two rows using Rank
+first_idx = df_2020.index[df_2020["Rank"] == 55][0]
+second_idx = df_2020.index[df_2020["Rank"] == 56][0]
+
+# Get the two rows
+row1 = df_2020.loc[first_idx].copy()
+row2 = df_2020.loc[second_idx].copy()
+
+# Combine the rows
+combined_row = row1.combine_first(row2)
+
+# Update country name and rank
+combined_row["Country"] = "EQUATORIAL GUINEA"
+combined_row["Rank"] = 55
+
+# Update the first row and remove the second row
+df_2020.loc[first_idx] = combined_row
+df_2020 = df_2020.drop(index=second_idx)
+
+# Display the combined record
+print(df_2020[df_2020["Rank"] == 55].to_string(index=False))
+
+####################################################################
+# Check the updated dataset shape
+print("Dataset shape:", df_2020.shape)
+
+# Check the total number of country records
+print("Number of countries:", len(df_2020))
+
+# Check whether split country names still exist
+print("\nCheck combined country names:")
+print(
+    df_2020[df_2020["Country"].isin([
+        "CENTRAL AFRICAN REPUBLIC",
+        "DOMINICAN REPUBLIC",
+        "EQUATORIAL GUINEA"
+    ])][["Rank", "Country", "Total"]]
+)
+####################################################
+# Check missing values after combining split country records
+print("Missing values after combining:")
+print(df_2020.isnull().sum())
+
+# Display rows that still contain missing values
+missing_rows = df_2020[df_2020.isnull().any(axis=1)]
+
+print("\nRemaining rows with missing values:")
+print(missing_rows.to_string(index=False))
+
+print("\nNumber of affected rows:", len(missing_rows))
+################################################################
+# Calculate monthly totals while ignoring NaN values
+calculated_totals = missing_rows[monthly_columns].sum(axis=1)
+
+# Compare calculated totals with reported totals
+comparison = pd.DataFrame({
+    "Country": missing_rows["Country"],
+    "Calculated_Total": calculated_totals,
+    "Reported_Total": missing_rows["Total"]
+})
+
+comparison["Match"] = (
+    comparison["Calculated_Total"] == comparison["Reported_Total"]
+)
+
+print(comparison.to_string(index=False))
+#######################################################
+missing_countries = [
+    "ANDORRA",
+    "DJIBOUTI",
+    "GABON",
+    "PAPUA NEW GUINEA",
+    "SIERRA LEONE"
+]
+
+affected_records = df_2020[df_2020["Country"].isin(missing_countries)]
+
+print(affected_records.to_string(index=False))
+##########################################################3
+print(df_2020.loc[df_2020["Country"] == "ANDORRA", "Mar"])
+
+#Replace only the five identified missing values
+df_2020.loc[
+    df_2020["Country"] == "ANDORRA",
+    "Mar"
+] = 0
+print(df_2020.loc[df_2020["Country"] == "ANDORRA", "Mar"])
+#update remaining monthly rows
+df_2020.loc[df_2020["Country"] == "DJIBOUTI", "Mar"] = 0
+
+df_2020.loc[df_2020["Country"] == "GABON", ["Feb", "Mar"]] = 0
+
+df_2020.loc[df_2020["Country"] == "PAPUA NEW GUINEA", "Mar"] = 0
+
+df_2020.loc[df_2020["Country"] == "SIERRA LEONE", "Feb"] = 0
+
+updated_records = df_2020[df_2020["Country"].isin(missing_countries)]
+
+print(updated_records.to_string(index=False))
+#########################################################
+#find any missing value in the whole data set
+print("\nMissing values in each column:")
+print(df_2020.isnull().sum())
