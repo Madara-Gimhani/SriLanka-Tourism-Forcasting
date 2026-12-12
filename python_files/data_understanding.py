@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 
-'''
+
 # Load the Excel file
 file_path =r"D:\pycharm files\SriLanka-Tourism-Forcasting\data\Raw\All_Countries(Jan_ Dec) 2025.xlsx"
 df = pd.read_excel(file_path,header=None)
@@ -876,7 +876,7 @@ print(df_2020.loc[
 ])
 print("Total Tourist Arrivals in 2020:",
       df_2020["Calculated_Total"].sum())
-'''
+
 
 
 #2026 data set jan- sep
