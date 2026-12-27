@@ -189,6 +189,12 @@ The completed dashboard provides an interactive overview of Sri Lanka's tourism 
 - `PowerBI/SriLanka_Tourism_Analysis_Final.pbix` – Editable Power BI project file.
 - `PowerBI/SriLanka_Tourism_Dashboard.pdf` – Exported dashboard report.
 
+## Project Report
+
+The project report provides a detailed explanation of the complete analytical workflow, including data preparation, exploratory data analysis, COVID-19 impact analysis, time series modelling, forecasting results, and Power BI dashboard development.
+
+The report is available in the `Report/` directory in both PDF and Word formats.
+
 ## Project Structure
 
 ```text
@@ -209,8 +215,8 @@ SriLanka-Tourism-Forcasting/
 │       └── tourism_arrivals_forecast.csv
 │
 ├── PowerBI/
-│   ├── SriLanka_Tourism_Analysis_Final.pbix
-│   └── SriLanka_Tourism_Dashboard.pdf
+│   ├── Sri_Lanka_Tourism_Dashboard.pbix
+│   └── Sri_Lanka_Tourism_Dashboard.pdf
 │
 ├── python_files/
 │   ├── data_understanding.py
@@ -221,8 +227,12 @@ SriLanka-Tourism-Forcasting/
 │   ├── missing_value_analysis.py
 │   ├── time_series_analysis.py
 │   ├── model_development.py
-│   ├── forecast_visialization.py
+│   ├── forecast_visualization.py
 │   └── validate_dashboard.py
+│
+├── Report/
+│   ├── SriLanka_Tourism_Project_Report.pdf
+│   └── SriLanka_Tourism_Project_Report.docx
 │
 └── README.md
 ```
